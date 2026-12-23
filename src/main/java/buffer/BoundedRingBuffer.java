@@ -42,7 +42,7 @@ public class BoundedRingBuffer<T> {
         lock.lockInterruptibly();
         try {
             while (count==0){
-                notFull.await();
+                notEmpty.await();
             }
             @SuppressWarnings("unchecked")
             T item = (T) buffer[head];
