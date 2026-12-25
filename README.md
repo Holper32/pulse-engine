@@ -154,11 +154,11 @@ public interface BoundedQueue<T> {
 
 ## 📊 Чек-лист прогресса
 
-- [ ] Этап 1: `BoundedRingBuffer` (`ReentrantLock` + 2 `Condition`)
-- [ ] Этап 2: `LedgerService` (Deadlock-free + `AtomicLong` + `LongAdder`)
-- [ ] Этап 3: `MarketDataCache` (`StampedLock` + `VarHandle` + `AtomicStampedReference`)
-- [ ] Этап 4: `IngestionGateway` (Virtual Threads + `Semaphore` + `ThreadLocal`)
-- [ ] Этап 5: `EnrichmentPipeline` (Custom `ThreadPoolExecutor` + `CompletableFuture`)
+- [x] Этап 1: `BoundedRingBuffer` (`ReentrantLock` + 2 `Condition`)
+- [x] Этап 2: `LedgerService` (Deadlock-free + `AtomicLong` + `LongAdder`)
+- [x] Этап 3: `MarketDataCache` (`StampedLock` + `VarHandle` + `AtomicStampedReference`)
+- [x] Этап 4: `IngestionGateway` (Virtual Threads + `Semaphore` + `ThreadLocal`)
+- [x] Этап 5: `EnrichmentPipeline` (Custom `ThreadPoolExecutor` + `CompletableFuture`)
 - [ ] Этап 6: `ReportAggregator` (`ForkJoinPool` + `RecursiveTask`)
 - [ ] Этап 7: `PulseEngineRunner` (`CountDownLatch` + `CyclicBarrier` + `Phaser` + Graceful Shutdown)
 - [ ] Стресс-тесты JUnit 5 (4 теста)
