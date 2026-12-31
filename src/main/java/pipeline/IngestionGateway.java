@@ -1,11 +1,13 @@
 package pipeline;
 
 import buffer.BoundedRingBuffer;
+import service.ShutdownUtils;
 
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
 
 public class IngestionGateway<T> implements AutoCloseable {
     private static final ThreadLocal<String> TRACE_ID = new ThreadLocal<>();
@@ -43,5 +45,8 @@ public class IngestionGateway<T> implements AutoCloseable {
     @Override
     public void close() {
         executor.close();
+    }
+    public void shutdown(long timeout, TimeUnit unit) {
+        ShutdownUtils.shutdownGracefully(executor, timeout, unit);
     }
 }

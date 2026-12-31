@@ -160,5 +160,5 @@ public interface BoundedQueue<T> {
 - [x] Этап 4: `IngestionGateway` (Virtual Threads + `Semaphore` + `ThreadLocal`)
 - [x] Этап 5: `EnrichmentPipeline` (Custom `ThreadPoolExecutor` + `CompletableFuture`)
 - [x] Этап 6: `ReportAggregator` (`ForkJoinPool` + `RecursiveTask`)
-- [ ] Этап 7: `PulseEngineRunner` (`CountDownLatch` + `CyclicBarrier` + `Phaser` + Graceful Shutdown)
+- [x] Этап 7: `PulseEngineRunner` (`CountDownLatch` + `CyclicBarrier` + `Phaser` + Graceful Shutdown)
 - [ ] Стресс-тесты JUnit 5 (4 теста)

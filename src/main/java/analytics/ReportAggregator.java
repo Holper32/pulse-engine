@@ -1,10 +1,12 @@
 package analytics;
 
 import model.Report;
+import service.ShutdownUtils;
 
 import java.util.Objects;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.RecursiveTask;
+import java.util.concurrent.TimeUnit;
 
 public class ReportAggregator implements AutoCloseable {
     private static final int THRESHOLD = 10_000;
@@ -51,5 +53,8 @@ public class ReportAggregator implements AutoCloseable {
     @Override
     public void close(){
         forkJoinPool.close();
+    }
+    public void shutdown(long timeout, TimeUnit unit) {
+        ShutdownUtils.shutdownGracefully(forkJoinPool, timeout, unit);
     }
 }

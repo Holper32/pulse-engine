@@ -1,5 +1,9 @@
 package pipeline;
 
+import model.EnrichedOrder;
+import model.RawOrder;
+import service.ShutdownUtils;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 import java.util.concurrent.ArrayBlockingQueue;
@@ -10,18 +14,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class EnrichmentPipeline implements AutoCloseable {
-
-    public record RawOrder(String id, long userId, String ticker) {
-    }
-
-    public record EnrichedOrder(
-            String id,
-            String tier,
-            BigDecimal fee,
-            BigDecimal rate,
-            boolean degraded
-    ) {
-    }
 
     private record ClientProfile(String tier, BigDecimal fee) {
     }
@@ -57,11 +49,11 @@ public class EnrichmentPipeline implements AutoCloseable {
                                 .thenApply(fee -> new ClientProfile(tier, fee)));
 
         CompletableFuture<BigDecimal> rateFuture =
-                CompletableFuture.supplyAsync(() -> fetchRate(order.ticker), executor);
+                CompletableFuture.supplyAsync(() -> fetchRate(order.ticker()), executor);
         return rateFuture
                 .thenCombine(profileFuture, (rate, profile) ->
                         new EnrichedOrder(
-                                order.id,
+                                order.id(),
                                 profile.tier,
                                 profile.fee,
                                 rate,
@@ -104,5 +96,9 @@ public class EnrichmentPipeline implements AutoCloseable {
     @Override
     public void close() {
         executor.close();
+    }
+
+    public void shutdown(long timeout, TimeUnit unit) {
+        ShutdownUtils.shutdownGracefully(executor, timeout, unit);
     }
 }
